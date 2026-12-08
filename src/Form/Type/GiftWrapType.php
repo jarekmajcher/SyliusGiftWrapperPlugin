@@ -10,6 +10,8 @@ use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\FormEvent;
+use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\NotBlank;
 
@@ -48,6 +50,18 @@ final class GiftWrapType extends AbstractType
                 ],
                 'help' => 'jarekmajcher_sylius_gift_wrapper_plugin.ui.instruction_help'
             ]);
+
+        $builder->addEventListener(FormEvents::POST_SET_DATA, static function (FormEvent $event) use ($options): void {
+            $methods = $options['gift_wrap_methods'];
+            if ([] === $methods) {
+                return;
+            }
+
+            $field = $event->getForm()->get('giftWrapMethod');
+            if (null === $field->getData()) {
+                $field->setData(reset($methods));
+            }
+        });
     }
 
     public function configureOptions(OptionsResolver $resolver): void
