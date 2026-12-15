@@ -15,3 +15,8 @@ jarekmajcher_sylius_gift_wrapper_plugin:
         your_gift_wraps: Your gift wraps
         add_gift_wrap: Add gift wrap
         add_another_gift_wrap: Add another gift wrap
+    form:
+        promotion_rule:
+            item_total_with_gift_wraps: 'Item total (including gift wrapping)'
+            item_total_with_gift_wraps_configuration:
+                amount: 'Amount'

@@ -15,3 +15,8 @@ jarekmajcher_sylius_gift_wrapper_plugin:
         your_gift_wraps: Twoje opakowania na prezent
         add_gift_wrap: Dodaj opakowanie na prezent
         add_another_gift_wrap: Dodaj kolejne opakowanie na prezent
+    form:
+        promotion_rule:
+            item_total_with_gift_wraps: 'Suma (wraz z opakowaniami prezentowymi)'
+            item_total_with_gift_wraps_configuration:
+                amount: 'Wartość'

@@ -59,6 +59,14 @@ services:
             - { name: sylius.taxation.items.applicator }
             - { name: sylius.taxation.item_units.applicator }
 
+    # Promotions
+    JarekMajcher\SyliusGiftWrapperPlugin\Promotion\Checker\Rule\ItemTotalWithGiftWrapsRuleChecker:
+        tags:
+            - name: sylius.promotion_rule_checker
+              type: item_total_with_gift_wraps
+              label: jarekmajcher_sylius_gift_wrapper_plugin.form.promotion_rule.item_total_with_gift_wraps
+              form_type: JarekMajcher\SyliusGiftWrapperPlugin\Form\Type\Promotion\Rule\ChannelBasedItemTotalWithGiftWrapsConfigurationType
+
     # Fixtures
     JarekMajcher\SyliusGiftWrapperPlugin\Fixture\GiftWrapMethodFixture:
         arguments:
